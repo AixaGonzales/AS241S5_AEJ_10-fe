@@ -1,0 +1,21 @@
+<div class="app-container">
+  <nav class="sidebar">
+    <div class="logo">
+      <h2>IA Studio</h2>
+    </div>
+    
+    <div class="nav-links">
+      <a routerLink="/chat" routerLinkActive="active" class="nav-item">
+        <span>Chat IA</span>
+      </a>
+      
+      <a routerLink="/image" routerLinkActive="active" class="nav-item">
+        <span>Generador de Imágenes</span>
+      </a>
+    </div>
+  </nav>
+  
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

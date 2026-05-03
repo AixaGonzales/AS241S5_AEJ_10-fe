@@ -1,0 +1,59 @@
+<div class="image-page fade-in">
+  <div class="image-header">
+    <h1>Generador de Imágenes</h1>
+    <p>Crea imágenes increíbles con IA</p>
+  </div>
+  
+  <div class="generator-section">
+    <div class="generator-card">
+      <h3>Crear nueva imagen</h3>
+      <textarea [(ngModel)]="newPrompt" 
+                placeholder="Describe la imagen que quieres generar..."
+                rows="3"></textarea>
+      <button (click)="createImage()" [disabled]="!newPrompt.trim()">
+        Generar Imagen
+      </button>
+    </div>
+  </div>
+  
+  <div class="gallery-section">
+    <h2>Mis Imágenes</h2>
+    <div class="image-gallery">
+      @for (image of images; track image.id) {
+        <div class="gallery-item">
+          <img [src]="image.imageUrl" [alt]="image.prompt">
+          <div class="gallery-overlay">
+            <div class="gallery-prompt">{{ truncate(image.prompt, 60) }}</div>
+            <div class="gallery-date">{{ formatDate(image.createdAt) }}</div>
+            <div class="gallery-actions">
+              <button class="edit-btn" (click)="editImage(image)">✏️</button>
+              <button class="delete-btn" (click)="deleteImage(image.id)">🗑️</button>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-gallery">
+          No hay imágenes generadas aún
+        </div>
+      }
+    </div>
+  </div>
+  
+  @if (showEditModal) {
+    <div class="modal">
+      <div class="modal-overlay" (click)="closeEditModal()"></div>
+      <div class="modal-content">
+        <h2>Editar Imagen</h2>
+        <textarea [(ngModel)]="editPrompt" 
+                  placeholder="Describe la nueva imagen..."
+                  rows="4"></textarea>
+        <div class="modal-actions">
+          <button class="cancel-btn" (click)="closeEditModal()">Cancelar</button>
+          <button class="submit-btn" (click)="updateImage()" [disabled]="!editPrompt.trim()">
+            Regenerar
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

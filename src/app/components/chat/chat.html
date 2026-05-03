@@ -1,0 +1,81 @@
+﻿<div class="chat-page fade-in">
+  <div class="chat-container">
+    <div class="chat-sidebar">
+      <div class="new-chat-btn" (click)="startNewChat()">
+        + Nueva Conversación
+      </div>
+      
+      <div class="chat-list">
+        @for (chat of chats; track chat.id) {
+          <div class="chat-item" [class.active]="selectedChat?.id === chat.id" (click)="selectChat(chat)">
+            <div class="chat-preview">{{ truncate(chat.prompt, 40) }}</div>
+            <div class="chat-date">{{ formatDate(chat.createdAt) }}</div>
+            <div class="chat-actions">
+              <button class="edit-btn" (click)="editChat($event, chat)">✏️</button>
+              <button class="delete-btn" (click)="deleteChat($event, chat.id)">🗑️</button>
+            </div>
+          </div>
+        } @empty {
+          <div class="empty-state">No hay conversaciones</div>
+        }
+      </div>
+    </div>
+    
+    <div class="chat-main">
+      @if (selectedChat) {
+        <div class="chat-messages">
+          <div class="message user-message">
+            <div class="message-content">
+              <strong>Tú:</strong>
+              <p>{{ selectedChat.prompt }}</p>
+            </div>
+          </div>
+          <div class="message bot-message">
+            <div class="message-content">
+              <strong>IA:</strong>
+              <p>{{ selectedChat.response }}</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="chat-input-area">
+          <textarea [(ngModel)]="editPrompt" placeholder="Escribe tu mensaje aquí..." rows="3"></textarea>
+          <button (click)="updateChat()" [disabled]="!editPrompt.trim()">Enviar</button>
+        </div>
+      } @else {
+        <div class="empty-chat">
+          <h3>Selecciona o crea una conversación</h3>
+          <p>Usa el panel izquierdo para ver tus conversaciones o crear una nueva</p>
+        </div>
+      }
+    </div>
+  </div>
+  
+  @if (showCreateModal) {
+    <div class="modal">
+      <div class="modal-overlay" (click)="closeModal()"></div>
+      <div class="modal-content">
+        <h2>Nueva Conversación</h2>
+        <textarea [(ngModel)]="newPrompt" placeholder="Escribe tu mensaje..." rows="4"></textarea>
+        <div class="modal-actions">
+          <button class="cancel-btn" (click)="closeModal()">Cancelar</button>
+          <button class="submit-btn" (click)="createChat()" [disabled]="!newPrompt.trim()">Crear</button>
+        </div>
+      </div>
+    </div>
+  }
+  
+  @if (showEditModal) {
+    <div class="modal">
+      <div class="modal-overlay" (click)="closeEditModal()"></div>
+      <div class="modal-content">
+        <h2>Editar Conversación</h2>
+        <textarea [(ngModel)]="editPromptModal" placeholder="Escribe tu nuevo mensaje..." rows="4"></textarea>
+        <div class="modal-actions">
+          <button class="cancel-btn" (click)="closeEditModal()">Cancelar</button>
+          <button class="submit-btn" (click)="confirmEdit()" [disabled]="!editPromptModal.trim()">Actualizar</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
